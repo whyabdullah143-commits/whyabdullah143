@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-midnight: #080C14;
+  --color-navy: #111D30;
+  --color-navy-elevated: #142238;
+  --color-teal-electric: #00D9C5;
+  --color-teal-soft: #2BE7D5;
+  --color-platinum: #C4D0E3;
+  --color-arctic: #F5F7FA;
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-midnight: #080C14;
+  --bg-navy: #111D30;
+  --accent-teal: #00D9C5;
+  --text-platinum: #C4D0E3;
+  --text-arctic: #F5F7FA;
+  --border-hairline: rgba(196, 208, 227, 0.12);
+  --border-teal: rgba(0, 217, 197, 0.32);
+}
+
+html {
+  background-color: #080C14;
+  color: #F5F7FA;
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #080C14;
+  color: #F5F7FA;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080C14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(196, 208, 227, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 197, 0.5);
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Luxury Metallic & Teal Gradient Text */
+.text-metallic {
+  background: linear-gradient(135deg, #F5F7FA 0%, #C4D0E3 55%, #8CA0BE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-teal-gradient {
+  background: linear-gradient(125deg, #F5F7FA 0%, #00D9C5 58%, #5CECE0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Liquid Glass Button Sheen */
+@keyframes liquidSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.liquid-glass-surface {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(245, 247, 250, 0.11) 0%,
+    rgba(17, 29, 48, 0.62) 48%,
+    rgba(0, 217, 197, 0.08) 100%
+  );
+  border: 1px solid rgba(196, 208, 227, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 250, 0.26),
+    inset 0 -1px 0 rgba(0, 217, 197, 0.12),
+    0 12px 32px rgba(4, 7, 13, 0.45);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 247, 250, 0.18) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.liquid-glass-surface:hover::before {
+  animation: liquidSheen 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-surface:hover {
+  border-color: rgba(0, 217, 197, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 250, 0.38),
+    inset 0 -1px 0 rgba(0, 217, 197, 0.28),
+    0 16px 40px rgba(0, 217, 197, 0.14),
+    0 8px 24px rgba(4, 7, 13, 0.6);
+}
+
+.liquid-glass-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #00D9C5 0%,
+    #09B8A8 55%,
+    #0D8F8A 100%
+  );
+  color: #080C14;
+  border: 1px solid rgba(245, 247, 250, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 250, 0.55),
+    0 10px 30px rgba(0, 217, 197, 0.24);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.liquid-glass-primary:hover::before {
+  animation: liquidSheen 820ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 247, 250, 0.72),
+    0 14px 38px rgba(0, 217, 197, 0.34);
+}
+
+/* Brand & Surface Cards (no backdrop-blur over WebGL to keep software GL snappy) */
+.obsidian-panel {
+  background: linear-gradient(
+    165deg,
+    rgba(17, 29, 48, 0.84) 0%,
+    rgba(8, 12, 20, 0.92) 100%
+  );
+  border: 1px solid rgba(196, 208, 227, 0.13);
+}
+
+.obsidian-panel:hover {
+  border-color: rgba(0, 217, 197, 0.32);
+}
+
+/* Preloader light sweep */
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: lightSweep 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Orbital CSS backup ring rotations */
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 32s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 24s linear infinite;
+}
+
+/* Subtle horizontal marquee ribbon */
+@keyframes marqueeTrack {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-track {
+  animation: marqueeTrack 40s linear infinite;
+}
+
+.animate-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Button ripple */
+@keyframes rippleExpand {
+  from {
+    transform: scale(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(245, 247, 250, 0.45);
+  pointer-events: none;
+  animation: rippleExpand 550ms ease-out forwards;
+}
+
+/* Custom cursor hiding only when active on fine-pointer desktop */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor input,
+body.has-custom-cursor textarea,
+body.has-custom-cursor select {
+  cursor: none !important;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid #00D9C5;
+  outline-offset: 2px;
+}
+
+/* Portrait rim-lighting blend */
+.portrait-rim-frame {
+  position: relative;
+  background: radial-gradient(
+    circle at 60% 35%,
+    rgba(0, 217, 197, 0.16) 0%,
+    rgba(17, 29, 48, 0.72) 45%,
+    rgba(8, 12, 20, 0.98) 100%
+  );
+}
+
+.portrait-cinematic-img {
+  filter: contrast(1.09) saturate(0.76) brightness(0.86);
+  transition: filter 450ms ease, transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portrait-rim-frame:hover .portrait-cinematic-img {
+  filter: contrast(1.12) saturate(0.86) brightness(0.92);
+}
+
+/* No-scrollbar helper for horizontal project gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-marquee-track,
+  .animate-light-sweep {
+    animation: none !important;
+  }
+
+  .liquid-glass-surface::before,
+  .liquid-glass-primary::before {
+    display: none !important;
+  }
+}

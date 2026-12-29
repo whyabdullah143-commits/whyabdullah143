@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Project Inquiry",
+      "description": "A validated project or business collaboration inquiry submitted through the portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the sender."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Email address of the sender."
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Optional company, startup, or brand name."
+        },
+        "service": {
+          "type": "string",
+          "enum": [
+            "Website Development",
+            "AI Automation",
+            "E-commerce Development",
+            "App Development",
+            "Digital Marketing",
+            "Graphic Designing",
+            "Shopify Development",
+            "General Collaboration"
+          ],
+          "description": "Primary service requested."
+        },
+        "budget": {
+          "type": "string",
+          "enum": [
+            "Under $1,000",
+            "$1,000 - $3,000",
+            "$3,000 - $7,500",
+            "$7,500 - $15,000",
+            "$15,000+",
+            "To Be Discussed"
+          ],
+          "description": "Estimated budget range."
+        },
+        "details": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2500,
+          "description": "Project goals, scope, and timeline details."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "replied"],
+          "description": "Workflow status managed exclusively by the site owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was last updated."
+        }
+      },
+      "required": [
+        "fullName",
+        "email",
+        "companyName",
+        "service",
+        "budget",
+        "details",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Stores validated project inquiries submitted via the public contact form. Public users may only create new inquiries; only the verified portfolio owner may read, list, update status, or delete entries."
+    }
+  }
+}

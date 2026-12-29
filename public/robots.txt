@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://whyabdullah143.netlify.app/sitemap.xml
